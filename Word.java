@@ -39,7 +39,25 @@ public class Word implements Comparable<Word> {
 
 	@Override
 	public int compareTo(Word other) {
-		
+		if (this.text.compareTo(other.text) > 0) {
+			return 1;
+		} else if (this.text.compareTo(other.text) < 0) {
+			return -1;
+		} else {
+			if (this.genre.compareTo(other.genre) > 0) {
+				return 1;
+			} else if (this.genre.compareTo(other.genre) < 0) {
+				return -1;
+			} else {
+				if (this.definition.compareTo(other.definition) > 0) {
+					return 1;
+				} else if (this.definition.compareTo(other.definition) < 0) {
+					return -1;
+				} else {
+					return 0;
+				}
+			}
+		}
 	}
 
 }
