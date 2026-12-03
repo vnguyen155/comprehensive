@@ -1,28 +1,11 @@
 package comprehensive;
 
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.Scanner;
+import java.io.File;
 
 public class Main {
 	public static void main(String[] args) {
-		String read = "";
-		try {
-			BufferedReader in = new BufferedReader(new FileReader(args[0]));
-			String line = in.readLine();
-			while (line != null) {
-				read = read + line + "\n";
-				line = in.readLine();
-			}
-			System.out.println(read);
-		} catch (FileNotFoundException e) {
-			System.out.println("File not found");
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-
+		Glossary glossary = new Glossary(new File(args[0]));
 		String menu = "Main menu\n" + "1.  Get metadata\n" + "2.  Get words in range\n" + "3.  Get word\n"
 				+ "4.  Get first word\n" + "5.  Get last word\n" + "6.  Get parts of speech\n"
 				+ "7.  Update definition\n" + "8.  Delete definition\n" + "9.  Add new definition\n"
@@ -34,53 +17,48 @@ public class Main {
 			userChoice = getConsoleInput(menu);
 			switch (userChoice) {
 			case "1":
-				System.out.println("Get metadata");
-				getMetadata();
+				glossary.getMetadata();
 				break;
 
 			case "2":
-				System.out.println("Get words in range");
-				getWordsInRange();
+				String startWord = getConsoleInput("Starting word");
+				String endWord = getConsoleInput("Ending word");
+				glossary.getWordsInRange(startWord, endWord);
 				break;
 
 			case "3":
-				System.out.println("Get word");
-				getWord();
+				String option = getConsoleInput("Select a word");
+				glossary.getWord(option);
 				break;
 
 			case "4":
-				System.out.println("Get first word");
-				getFirstWord();
+				glossary.getFirstWord();
 				break;
 
 			case "5":
-				System.out.println("Get last word");
-				getLastWord();
+				glossary.getLastWord();
 				break;
 
 			case "6":
-				System.out.println("Get parts of speech");
-				getPartsOfSpeech();
+				String selected = getConsoleInput("Select a word");
+				glossary.getWord(selected);
+				glossary.getPartsOfSpeech();
 				break;
 
 			case "7":
-				System.out.println("Update definition");
-				updateDefinition();
+				glossary.updateDefinition();
 				break;
 
 			case "8":
-				System.out.println("Delete definition");
-				deleteDefintion();
+				glossary.deleteDefintion();
 				break;
 
 			case "9":
-				System.out.println("Add new definition");
-				addNewDefintion();
+				glossary.addNewDefintion();
 				break;
 
 			case "10":
-				System.out.println("Save dictionary");
-				saveDictionary();
+				glossary.saveDictionary();
 				break;
 
 			case "11":
@@ -90,56 +68,6 @@ public class Main {
 				System.out.println("Invalid input.");
 			}
 		} while (!userChoice.equals("11"));
-	}
-
-	private static void getMetadata() {
-		// TODO Auto-generated method stub
-
-	}
-
-	private static void getWordsInRange() {
-		// TODO Auto-generated method stub
-
-	}
-
-	private static void getWord() {
-		// TODO Auto-generated method stub
-
-	}
-
-	private static void getFirstWord() {
-		// TODO Auto-generated method stub
-
-	}
-
-	private static void getLastWord() {
-		// TODO Auto-generated method stub
-
-	}
-
-	private static void getPartsOfSpeech() {
-		// TODO Auto-generated method stub
-
-	}
-
-	private static void updateDefinition() {
-		// TODO Auto-generated method stub
-
-	}
-
-	private static void deleteDefintion() {
-		// TODO Auto-generated method stub
-
-	}
-
-	private static void addNewDefintion() {
-		// TODO Auto-generated method stub
-
-	}
-
-	private static void saveDictionary() {
-		// TODO Auto-generated method stub
-
 	}
 
 	@SuppressWarnings("resource")

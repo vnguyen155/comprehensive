@@ -1,63 +1,62 @@
 package comprehensive;
 
-import java.lang.Comparable;
+import java.util.ArrayList;
+import java.util.TreeSet;
 
-public class Word implements Comparable<Word> {
+/**
+ * Represents a word and all of its definitions.
+ * 
+ * @author Vany Nguyen & Brooke Griffin
+ * @version 12-03-2026
+ */
+public class Word {
 	private String text;
-	private String genre;
-	private String definition;
+	private ArrayList<Definition> definitions;
 
-	public Word(String text, String genre, String definition) {
+	/**
+	 * Constructs an empty list to store the definitions of a given word text.
+	 *
+	 * @param text - the given word text
+	 */
+	public Word(String text) {
 		this.text = text;
-		this.genre = genre;
-		this.definition = definition;
+		this.definitions = new ArrayList<Definition>();
 	}
 
+	/**
+	 * Gets the word text
+	 * 
+	 * @return the word text
+	 */
 	public String getText() {
 		return text;
 	}
 
-	public void setText(String newText) {
-		this.text = newText;
+	public void addDefinition(String partOfSpeech, String definition) {
+		Definition d = new Definition(partOfSpeech, definition);
+		this.definitions.add(d);
 	}
 
-	public String getGenre() {
-		return genre;
+	public TreeSet<String> addPartsOfSpeech() {
+		TreeSet<String> partsOfSpeech = new TreeSet<String>();
+		for (Definition d : this.definitions) {
+			partsOfSpeech.add(d.getPartOfSpeech());
+		}
+		return partsOfSpeech;
 	}
 
-	public void setGenre(String newGenre) {
-		this.genre = newGenre;
-	}
-
-	public String getDefinition() {
-		return definition;
-	}
-
-	public void setDefinition(String newDefinition) {
-		this.definition = newDefinition;
+	public void sortDefinitions() {
+		this.definitions.sort(null);
 	}
 
 	@Override
-	public int compareTo(Word other) {
-		if (this.text.compareTo(other.text) > 0) {
-			return 1;
-		} else if (this.text.compareTo(other.text) < 0) {
-			return -1;
-		} else {
-			if (this.genre.compareTo(other.genre) > 0) {
-				return 1;
-			} else if (this.genre.compareTo(other.genre) < 0) {
-				return -1;
-			} else {
-				if (this.definition.compareTo(other.definition) > 0) {
-					return 1;
-				} else if (this.definition.compareTo(other.definition) < 0) {
-					return -1;
-				} else {
-					return 0;
-				}
-			}
+	public String toString() {
+		String textOutput = this.text + "\n";
+		for (Definition d : this.definitions) {
+			String partOfSpeech = d.getPartOfSpeech();
+			String definition = d.getDefinition();
+			textOutput += "\t" + partOfSpeech + ".\t" + definition + "\n";
 		}
+		return textOutput;
 	}
-
 }
