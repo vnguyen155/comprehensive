@@ -16,7 +16,7 @@ public class Definition implements Comparable<Definition> {
 	 * 
 	 * @param partOfSpeech - the part of speech for this definition (e.g., noun,
 	 *                     verb, adj,..)
-	 * @param definition - the definition of the word
+	 * @param definition   - the definition of the word
 	 */
 	public Definition(String partOfSpeech, String definition) {
 		this.partOfSpeech = partOfSpeech;
@@ -56,5 +56,15 @@ public class Definition implements Comparable<Definition> {
 			return result;
 		}
 		return this.definition.compareTo(other.definition);
+	}
+
+	/**
+	 * Gets this definition formatted as part of speech, period, tab, definition.
+	 *
+	 * @return the formatted definition, e.g., "noun.\tA tree ..."
+	 */
+	@Override
+	public String toString() {
+		return partOfSpeech + ".\t" + definition;
 	}
 }
